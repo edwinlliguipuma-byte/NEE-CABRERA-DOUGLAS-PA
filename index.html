@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana: Progresiones Aritméticas | 2do BGU • Grado II | U.E. Dr. Enrique Noboa</title>
+<style>
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --primary-light: #dbeafe;
+    --secondary: #10b981;
+    --secondary-dark: #047857;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --purple: #8b5cf6;
+    --pink: #ec4899;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+    --shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+    --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    --gradient-card: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fdf2f8 100%);
+    color: var(--dark);
+    line-height: 1.9;
+    min-height: 100vh;
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: 1250px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--gradient-main);
+    color: white;
+    padding: 45px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+    animation: rotate 25s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .institution {
+    font-size: 1rem;
+    opacity: 0.95;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+    margin: 15px 0;
+    font-weight: 800;
+    text-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+
+  .header .subtitle {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    font-weight: 600;
+  }
+
+  .nee-badge {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    margin-top: 18px;
+    font-size: 1.05rem;
+    border: 3px solid white;
+  }
+
+  /* NAVEGACIÓN */
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 3px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 140px;
+    padding: 18px 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray);
+    transition: all 0.3s;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .tab:hover { background: #f1f5f9; color: var(--primary); }
+
+  .tab.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-main);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .tab-icon { margin-right: 6px; font-size: 1.2rem; }
+
+  /* CONTENIDO */
+  .content { padding: 40px 30px; }
+  .tab-content { display: none; animation: fadeIn 0.6s; }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 4px solid var(--primary);
+    display: inline-block;
+    font-weight: 800;
+  }
+
+  .section-subtitle {
+    font-size: 1.4rem;
+    color: var(--primary-dark);
+    margin: 25px 0 15px;
+    font-weight: 700;
+  }
+
+  /* BIENVENIDA */
+  .welcome-card {
+    background: var(--gradient-card);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-left: 6px solid var(--primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-card::after {
+    content: '🎓';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.08;
+    right: -20px;
+    bottom: -30px;
+  }
+
+  .welcome-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .welcome-card p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  /* CAJAS */
+  .info-box {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 22px 0;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--primary);
+  }
+
+  .info-box h4 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-box p { font-size: 1.1rem; margin-bottom: 10px; }
+
+  /* ILUSTRACIONES SVG */
+  .illustration {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border: 3px solid var(--primary-light);
+  }
+
+  .illustration svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .illustration-caption {
+    margin-top: 15px;
+    font-size: 1.05rem;
+    color: var(--gray);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ANALOGÍA */
+  .analogy-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 25px 0;
+    border: 3px dashed #f59e0b;
+    position: relative;
+  }
+
+  .analogy-box h4 {
+    color: #92400e;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .analogy-box p {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  /* FÓRMULAS */
+  .formula-box {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+    padding: 28px 22px;
+    border-radius: 16px;
+    margin: 22px 0;
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: '∑';
+    position: absolute;
+    font-size: 14rem;
+    opacity: 0.05;
+    right: 20px;
+    top: -50px;
+    font-weight: bold;
+  }
+
+  .formula-box .formula {
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+    line-height: 2.2;
+  }
+
+  .formula-note {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 10px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* REGLAS */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+  }
+
+  .rule-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--purple);
+    transition: all 0.3s;
+  }
+
+  .rule-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  .rule-card h4 {
+    color: var(--purple);
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rule-formula {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 100%);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.35rem;
+    margin: 12px 0;
+    color: var(--dark);
+    line-height: 1.8;
+    border: 2px solid #c7d2fe;
+  }
+
+  /* EJEMPLOS */
+  .example {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 22px 0;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--secondary);
+  }
+
+  .example-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 12px;
+  }
+
+  .example-number {
+    background: linear-gradient(135deg, var(--secondary) 0%, #059669 100%);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  }
+
+  .example-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--secondary-dark);
+  }
+
+  .example-problem {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 15px 0;
+    font-family: 'Cambria Math', serif;
+    border: 3px dashed var(--secondary);
+    line-height: 1.8;
+  }
+
+  .step {
+    display: flex;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 2px dashed var(--border);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-number {
+    background: var(--primary);
+    color: white;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .step-content { flex: 1; font-size: 1.1rem; }
+
+  .step-math {
+    background: var(--primary-light);
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-top: 8px;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+    line-height: 1.8;
+  }
+
+  .step-result {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-color: var(--secondary);
+    color: var(--secondary-dark);
+    font-weight: 700;
+  }
+
+  /* TIPS Y ERRORES */
+  .tip-box, .error-box, .warning-box, .success-box {
+    border-radius: 14px;
+    padding: 20px;
+    margin: 18px 0;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-left: 6px solid var(--primary);
+  }
+
+  .error-box {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border-left: 6px solid var(--danger);
+  }
+
+  .warning-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-left: 6px solid var(--accent);
+  }
+
+  .success-box {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-left: 6px solid var(--secondary);
+  }
+
+  .tip-box .icon, .error-box .icon, .warning-box .icon, .success-box .icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  /* DEBER */
+  .homework-section {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 22px 0;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--accent);
+  }
+
+  .homework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+  }
+
+  .homework-item {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 15px;
+    text-align: center;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .homework-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  }
+
+  .homework-number {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    background: var(--gradient-main);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+
+  /* FORMULARIO */
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1.05rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+
+  /* BOTONES */
+  .btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--gradient-main);
+    color: white;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  }
+
+  /* EVALUACIÓN */
+  .exam-header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .timer {
+    background: rgba(255,255,255,0.15);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    font-family: 'Courier New', monospace;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .timer.warning {
+    background: var(--danger);
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary) 0%, #059669 100%);
+    width: 0%;
+    transition: width 0.5s;
+  }
+
+  .question {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--primary);
+  }
+
+  .question-number {
+    display: inline-block;
+    background: var(--gradient-main);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.35rem;
+    margin: 15px 0;
+    font-family: 'Cambria Math', serif;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+    border-radius: 12px;
+    line-height: 1.8;
+    border: 2px dashed var(--primary);
+  }
+
+  .options {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border: 2.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.2rem;
+    background: white;
+  }
+
+  .option:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    transform: translateX(5px);
+  }
+
+  .option input { margin-right: 14px; transform: scale(1.4); }
+
+  /* ACTA */
+  .acta {
+    background: white;
+    border: 4px double var(--dark);
+    padding: 40px;
+    margin: 22px 0;
+    border-radius: 14px;
+  }
+
+  .acta-header {
+    text-align: center;
+    border-bottom: 3px solid var(--dark);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+  }
+
+  .acta-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .acta-field {
+    border-bottom: 2px solid var(--dark);
+    padding: 8px 0;
+  }
+
+  .acta-field label {
+    font-weight: 800;
+    display: block;
+    font-size: 0.95rem;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+
+  .grade-display {
+    text-align: center;
+    font-size: 4.5rem;
+    font-weight: 800;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 30px 0;
+    padding: 22px;
+    background-color: var(--primary-light);
+    border-radius: 20px;
+  }
+
+  .signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .signature-line {
+    border-top: 2.5px solid var(--dark);
+    padding-top: 12px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.7rem; }
+    .content { padding: 22px 15px; }
+    .tab { min-width: 120px; padding: 12px 8px; font-size: 0.9rem; }
+    .section-title { font-size: 1.5rem; }
+    .grade-display { font-size: 3rem; }
+    .acta { padding: 22px; }
+    .formula-box { font-size: 1.15rem; padding: 20px 15px; }
+    .example-problem { font-size: 1.15rem; }
+    .homework-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  }
+
+  @media print {
+    .tabs, .btn, .no-print { display: none !important; }
+    .tab-content { display: block !important; }
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="institution">🏫 Unidad Educativa "Dr. Enrique Noboa Arizaga" • La Troncal</div>
+      <h1>📊 Progresiones Aritméticas</h1>
+      <div class="subtitle">2do Año Bachillerato • Grado II • Matemática</div>
+      <div class="badges">
+        <span class="badge">📚 Sucesiones</span>
+        <span class="badge">⏱ 30 Minutos</span>
+        <span class="badge">📊 10 Preguntas</span>
+        <span class="badge">🎯 10 Puntos</span>
+      </div>
+      <div class="nee-badge">
+        <span>🌟</span>
+        <span>Grado II • Versión Sencilla</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('inicio', this)">
+      <span class="tab-icon">🏠</span>Inicio
+    </button>
+    <button class="tab" onclick="showTab('teoria', this)">
+      <span class="tab-icon">📚</span>Teoría
+    </button>
+    <button class="tab" onclick="showTab('formulas', this)">
+      <span class="tab-icon">🔢</span>Fórmulas
+    </button>
+    <button class="tab" onclick="showTab('ejemplos', this)">
+      <span class="tab-icon">💡</span>Ejemplos
+    </button>
+    <button class="tab" onclick="showTab('tips', this)">
+      <span class="tab-icon">⚠️</span>Tips
+    </button>
+    <button class="tab" onclick="showTab('deber', this)">
+      <span class="tab-icon">📝</span>Deber
+    </button>
+    <button class="tab" onclick="showTab('evaluacion', this)">
+      <span class="tab-icon">✅</span>Evaluación
+    </button>
+  </nav>
+
+  <div class="content">
+
+    <!-- TAB 1: INICIO -->
+    <div id="inicio" class="tab-content active">
+      <h2 class="section-title">🎯 ¡Bienvenido/a!</h2>
+      
+      <div class="welcome-card">
+        <h3>👋 ¡Hola! Hoy aprenderás algo muy útil</h3>
+        <p>Las <strong>Progresiones Aritméticas (P.A.)</strong> son sucesiones de números donde siempre <strong>sumas la misma cantidad</strong> para pasar al siguiente.</p>
+        <p>🎯 Ejemplos de la vida real: los números pares (2, 4, 6, 8...), los ahorros semanales, los asientos de un teatro...</p>
+        <p style="margin-top: 12px;"><strong>🎉 ¡Tranquilo/a! Vamos paso a paso, con muchos dibujos.</strong></p>
+      </div>
+
+      <!-- ILUSTRACIÓN: QUÉ ES UNA P.A. -->
+      <div class="illustration">
+        <h3 class="section-subtitle" style="margin-top: 0; text-align: center;">🧩 ¿Qué es una Progresión Aritmética?</h3>
+        <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Título -->
+          <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e40af">Ejemplo: 2, 5, 8, 11, 14...</text>
+          
+          <!-- Círculos con números -->
+          <circle cx="100" cy="100" r="40" fill="#3b82f6" stroke="#1e40af" stroke-width="3"/>
+          <text x="100" y="108" text-anchor="middle" font-size="28" font-weight="bold" fill="white">2</text>
+          
+          <circle cx="250" cy="100" r="40" fill="#8b5cf6" stroke="#6d28d9" stroke-width="3"/>
+          <text x="250" y="108" text-anchor="middle" font-size="28" font-weight="bold" fill="white">5</text>
+          
+          <circle cx="400" cy="100" r="40" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+          <text x="400" y="108" text-anchor="middle" font-size="28" font-weight="bold" fill="white">8</text>
+          
+          <circle cx="550" cy="100" r="40" fill="#f59e0b" stroke="#d97706" stroke-width="3"/>
+          <text x="550" y="108" text-anchor="middle" font-size="28" font-weight="bold" fill="white">11</text>
+          
+          <circle cx="700" cy="100" r="40" fill="#10b981" stroke="#047857" stroke-width="3"/>
+          <text x="700" y="108" text-anchor="middle" font-size="28" font-weight="bold" fill="white">14</text>
+
+          <!-- Flechas con +3 -->
+          <g transform="translate(140, 85)">
+            <text x="30" y="15" font-size="24" fill="#f59e0b">→</text>
+            <text x="30" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#f59e0b">+3</text>
+          </g>
+          <g transform="translate(290, 85)">
+            <text x="30" y="15" font-size="24" fill="#f59e0b">→</text>
+            <text x="30" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#f59e0b">+3</text>
+          </g>
+          <g transform="translate(440, 85)">
+            <text x="30" y="15" font-size="24" fill="#f59e0b">→</text>
+            <text x="30" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#f59e0b">+3</text>
+          </g>
+          <g transform="translate(590, 85)">
+            <text x="30" y="15" font-size="24" fill="#f59e0b">→</text>
+            <text x="30" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#f59e0b">+3</text>
+          </g>
+
+          <!-- Caja de diferencia -->
+          <rect x="250" y="170" width="300" height="60" rx="15" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+          <text x="400" y="195" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">La diferencia (d) es siempre la misma</text>
+          <text x="400" y="218" text-anchor="middle" font-size="22" font-weight="bold" fill="#d97706">d = 3</text>
+
+          <!-- Etiquetas -->
+          <text x="100" y="175" text-anchor="middle" font-size="12" fill="#64748b">a₁ = 2</text>
+          <text x="250" y="175" text-anchor="middle" font-size="12" fill="#64748b">a₂ = 5</text>
+          <text x="400" y="175" text-anchor="middle" font-size="12" fill="#64748b">a₃ = 8</text>
+          <text x="550" y="175" text-anchor="middle" font-size="12" fill="#64748b">a₄ = 11</text>
+          <text x="700" y="175" text-anchor="middle" font-size="12" fill="#64748b">a₅ = 14</text>
+
+          <!-- Nota -->
+          <text x="400" y="260" text-anchor="middle" font-size="14" font-style="italic" fill="#64748b">💡 Siempre sumas la misma cantidad (d) para pasar al siguiente número</text>
+        </svg>
+        <div class="illustration-caption">✨ En una P.A., la diferencia entre términos consecutivos es siempre la misma</div>
+      </div>
+
+      <!-- ANALOGÍA -->
+      <div class="analogy-box">
+        <h4>💡 Analogía: Los ahorros semanales</h4>
+        <p>🐷 Imagina que ahorras dinero. Empiezas con <strong>$10</strong> la primera semana.</p>
+        <p>💵 Cada semana ahorras <strong>$5 más</strong> que la anterior.</p>
+        <p style="margin-top: 10px;">Tus ahorros serán: <strong>10, 15, 20, 25, 30...</strong></p>
+        <p style="margin-top: 12px; font-weight: 700; color: #92400e;">🎯 ¡Eso es una progresión aritmética! Siempre sumas la misma cantidad (d = 5).</p>
+      </div>
+
+      <!-- ILUSTRACIÓN: PARTES DE UNA P.A. -->
+      <div class="illustration">
+        <h3 class="section-subtitle" style="margin-top: 0; text-align: center;">📌 Partes de una P.A.</h3>
+        <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- P.A. completa -->
+          <rect x="50" y="20" width="700" height="70" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+          <text x="400" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">PROGRESIÓN ARITMÉTICA</text>
+          <text x="400" y="75" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e293b" font-family="Cambria Math">3, 7, 11, 15, 19, 23, ...</text>
+
+          <!-- Etiquetas -->
+          <line x1="100" y1="95" x2="100" y2="120" stroke="#3b82f6" stroke-width="2"/>
+          <rect x="50" y="125" width="100" height="40" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="100" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">a₁ = 3</text>
+          <text x="100" y="158" text-anchor="middle" font-size="10" fill="#64748b">Primer término</text>
+
+          <line x1="250" y1="95" x2="250" y2="120" stroke="#8b5cf6" stroke-width="2"/>
+          <rect x="200" y="125" width="100" height="40" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="250" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">d = 4</text>
+          <text x="250" y="158" text-anchor="middle" font-size="10" fill="#64748b">Diferencia</text>
+
+          <line x1="400" y1="95" x2="400" y2="120" stroke="#ec4899" stroke-width="2"/>
+          <rect x="350" y="125" width="100" height="40" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+          <text x="400" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#be185d">aₙ</text>
+          <text x="400" y="158" text-anchor="middle" font-size="10" fill="#64748b">Término n</text>
+
+          <line x1="550" y1="95" x2="550" y2="120" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="500" y="125" width="100" height="40" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="550" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">n</text>
+          <text x="550" y="158" text-anchor="middle" font-size="10" fill="#64748b">Posición</text>
+
+          <line x1="700" y1="95" x2="700" y2="120" stroke="#10b981" stroke-width="2"/>
+          <rect x="650" y="125" width="100" height="40" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+          <text x="700" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Sₙ</text>
+          <text x="700" y="158" text-anchor="middle" font-size="10" fill="#64748b">Suma total</text>
+
+          <!-- Fórmula de diferencia -->
+          <rect x="200" y="185" width="400" height="35" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="400" y="208" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e" font-family="Cambria Math">d = a₂ − a₁ = 7 − 3 = 4</text>
+        </svg>
+        <div class="illustration-caption">📌 Conoce cada parte: a₁ (primer término), d (diferencia), n (posición), aₙ (término n), Sₙ (suma)</div>
+      </div>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <button class="btn btn-primary" onclick="showTab('teoria', document.querySelectorAll('.tab')[1])">
+          Continuar con la Teoría 📚 →
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 2: TEORÍA -->
+    <div id="teoria" class="tab-content">
+      <h2 class="section-title">📚 Teoría (corta y clara)</h2>
+
+      <div class="info-box">
+        <h4>🎯 ¿Qué es una Progresión Aritmética?</h4>
+        <p style="font-size: 1.15rem;">Es una lista de números donde <strong>siempre sumas la misma cantidad</strong> para pasar de un número al siguiente.</p>
+        <p style="font-size: 1.1rem; margin-top: 10px;">Esa cantidad fija se llama <strong>diferencia (d)</strong>.</p>
+      </div>
+
+      <!-- ILUSTRACIÓN: CRECIENTE vs DECRECIENTE -->
+      <div class="illustration">
+        <h3 class="section-subtitle" style="margin-top: 0; text-align: center;">📈 P.A. Creciente vs Decreciente</h3>
+        <svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Creciente -->
+          <g transform="translate(30, 20)">
+            <rect x="0" y="0" width="350" height="200" rx="15" fill="#d1fae5" stroke="#10b981" stroke-width="3"/>
+            <text x="175" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#047857">📈 CRECIENTE (d > 0)</text>
+            
+            <circle cx="50" cy="80" r="25" fill="#10b981"/>
+            <text x="50" y="87" text-anchor="middle" font-size="18" font-weight="bold" fill="white">2</text>
+            
+            <circle cx="120" cy="70" r="25" fill="#10b981"/>
+            <text x="120" y="77" text-anchor="middle" font-size="18" font-weight="bold" fill="white">5</text>
+            
+            <circle cx="190" cy="60" r="25" fill="#10b981"/>
+            <text x="190" y="67" text-anchor="middle" font-size="18" font-weight="bold" fill="white">8</text>
+            
+            <circle cx="260" cy="50" r="25" fill="#10b981"/>
+            <text x="260" y="57" text-anchor="middle" font-size="18" font-weight="bold" fill="white">11</text>
+            
+            <text x="175" y="130" text-anchor="middle" font-size="13" fill="#047857">d = +3 (suma)</text>
+            <text x="175" y="150" text-anchor="middle" font-size="12" fill="#065f46">Los números CRECEN</text>
+            <text x="175" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857" font-family="Cambria Math">2, 5, 8, 11...</text>
+          </g>
+
+          <!-- Decreciente -->
+          <g transform="translate(420, 20)">
+            <rect x="0" y="0" width="350" height="200" rx="15" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+            <text x="175" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">📉 DECRECIENTE (d < 0)</text>
+            
+            <circle cx="50" cy="50" r="25" fill="#ef4444"/>
+            <text x="50" y="57" text-anchor="middle" font-size="18" font-weight="bold" fill="white">20</text>
+            
+            <circle cx="120" cy="60" r="25" fill="#ef4444"/>
+            <text x="120" y="67" text-anchor="middle" font-size="18" font-weight="bold" fill="white">17</text>
+            
+            <circle cx="190" cy="70" r="25" fill="#ef4444"/>
+            <text x="190" y="77" text-anchor="middle" font-size="18" font-weight="bold" fill="white">14</text>
+            
+            <circle cx="260" cy="80" r="25" fill="#ef4444"/>
+            <text x="260" y="87" text-anchor="middle" font-size="18" font-weight="bold" fill="white">11</text>
+            
+            <text x="175" y="130" text-anchor="middle" font-size="13" fill="#dc2626">d = −3 (resta)</text>
+            <text x="175" y="150" text-anchor="middle" font-size="12" fill="#991b1b">Los números DECRECEN</text>
+            <text x="175" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626" font-family="Cambria Math">20, 17, 14, 11...</text>
+          </g>
+        </svg>
+        <div class="illustration-caption">💡 Si d es positivo, la P.A. crece. Si d es negativo, la P.A. decrece.</div>
+      </div>
+
+      <div class="info-box">
+        <h4>📌 Glosario rápido</h4>
+        <ul style="margin-left: 20px; font-size: 1.05rem;">
+          <li><strong>a₁</strong> = Primer término (el primero de la lista)</li>
+          <li><strong>d</strong> = Diferencia (lo que sumas cada vez)</li>
+          <li><strong>n</strong> = Posición del término (¿en qué lugar está?)</li>
+          <li><strong>aₙ</strong> = Término en la posición n</li>
+          <li><strong>Sₙ</strong> = Suma de los n primeros términos</li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        <div class="icon">⚠️</div>
+        <div>
+          <strong style="font-size: 1.1rem;">¿Cómo calculo la diferencia (d)?</strong>
+          <p style="margin-top: 8px;">Restas el término de atrás menos el de adelante:</p>
+          <div class="step-math" style="background: #fef3c7; border-color: var(--accent);">
+            d = a₂ − a₁ = a₃ − a₂ = ...
+          </div>
+          <p style="margin-top: 8px;"><strong>Ejemplo:</strong> En 3, 7, 11, 15... → d = 7 − 3 = <strong>4</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FÓRMULAS -->
+    <div id="formulas" class="tab-content">
+      <h2 class="section-title">🔢 Las 2 Fórmulas que necesitas</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 20px;">Solo necesitas memorizar estas 2 fórmulas. ¡Son fáciles!</p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h4>🎯 Fórmula 1: Término General</h4>
+          <p style="font-size: 1.05rem;">Sirve para hallar <strong>cualquier término</strong> si conoces a₁, d y n.</p>
+          <div class="rule-formula">
+            a<sub>n</sub> = a<sub>1</sub> + (n − 1) · d
+          </div>
+          <p style="margin-top: 12px; font-size: 0.95rem; color: var(--gray);">
+            💡 <strong>Úsala cuando:</strong> Te pidan hallar el término 10, el término 20, etc.
+          </p>
+          <div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem;">
+            <strong>Ejemplo rápido:</strong> Si a₁ = 3, d = 4, n = 5:<br>
+            a₅ = 3 + (5−1)·4 = 3 + 16 = <strong>19</strong>
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <h4>🎯 Fórmula 2: Suma de términos</h4>
+          <p style="font-size: 1.05rem;">Sirve para hallar la <strong>suma total</strong> de los n primeros términos.</p>
+          <div class="rule-formula">
+            S<sub>n</sub> = <span style="font-size: 1.5rem;">n</span>⁄<span style="font-size: 1.5rem;">2</span> · (a<sub>1</sub> + a<sub>n</sub>)
+          </div>
+          <p style="margin-top: 12px; font-size: 0.95rem; color: var(--gray);">
+            💡 <strong>Úsala cuando:</strong> Te pidan sumar los primeros n términos.
+          </p>
+          <div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem;">
+            <strong>Ejemplo rápido:</strong> Si a₁ = 2, a₅ = 14, n = 5:<br>
+            S₅ = 5/2 · (2 + 14) = 2.5 · 16 = <strong>40</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILUSTRACIÓN: CUÁNDO USAR CADA FÓRMULA -->
+      <div class="illustration">
+        <h3 class="section-subtitle" style="margin-top: 0; text-align: center;">🤔 ¿Cuándo uso cada fórmula?</h3>
+        <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fórmula 1 -->
+          <g transform="translate(30, 20)">
+            <rect x="0" y="0" width="350" height="180" rx="15" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+            <text x="175" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">FÓRMULA 1</text>
+            <text x="175" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">Término General</text>
+            
+            <text x="175" y="90" text-anchor="middle" font-size="13" fill="#64748b">¿Cuándo usarla?</text>
+            <text x="175" y="115" text-anchor="middle" font-size="13" fill="#1e40af">Cuando te pidan</text>
+            <text x="175" y="135" text-anchor="middle" font-size="13" fill="#1e40af">hallar UN término</text>
+            <text x="175" y="155" text-anchor="middle" font-size="13" fill="#1e40af">(el 10°, el 20°, etc.)</text>
+            
+            <rect x="50" y="165" width="250" height="10" rx="5" fill="#3b82f6"/>
+          </g>
+
+          <!-- Fórmula 2 -->
+          <g transform="translate(420, 20)">
+            <rect x="0" y="0" width="350" height="180" rx="15" fill="#d1fae5" stroke="#10b981" stroke-width="3"/>
+            <text x="175" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#047857">FÓRMULA 2</text>
+            <text x="175" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">Suma de términos</text>
+            
+            <text x="175" y="90" text-anchor="middle" font-size="13" fill="#64748b">¿Cuándo usarla?</text>
+            <text x="175" y="115" text-anchor="middle" font-size="13" fill="#047857">Cuando te pidan</text>
+            <text x="175" y="135" text-anchor="middle" font-size="13" fill="#047857">la SUMA TOTAL</text>
+            <text x="175" y="155" text-anchor="middle" font-size="13" fill="#047857">(sumar todos los términos)</text>
+            
+            <rect x="50" y="165" width="250" height="10" rx="5" fill="#10b981"/>
+          </g>
+        </svg>
+        <div class="illustration-caption">💡 Fórmula 1 = hallar un término | Fórmula 2 = sumar todos los términos</div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">💡</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Tip de Oro:</strong>
+          <p style="margin-top: 8px;">Antes de resolver, escribe en una esquina los datos: <strong>a₁ = ?, d = ?, n = ?</strong>. Así sabrás qué fórmula usar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: EJEMPLOS -->
+    <div id="ejemplos" class="tab-content">
+      <h2 class="section-title">💡 3 Ejemplos muy claros</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 20px;">Sigue cada paso con calma. ¡Son muy fáciles!</p>
+
+      <!-- Ejemplo 1 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">1</div>
+          <div class="example-title">🌟 Hallar un término (Fórmula 1)</div>
+        </div>
+        <div class="example-problem">
+          En una P.A., a₁ = 3 y d = 4. Halla a₁₀.
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>📋 Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 3, &nbsp;&nbsp; d = 4, &nbsp;&nbsp; n = 10
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>🔢 Usamos la Fórmula 1:</strong>
+            <div class="step-math">
+              a<sub>n</sub> = a<sub>1</sub> + (n − 1) · d
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>🧮 Sustituimos y calculamos:</strong>
+            <div class="step-math">
+              a₁₀ = 3 + (10 − 1) · 4<br>
+              a₁₀ = 3 + 9 · 4<br>
+              a₁₀ = 3 + 36 = <strong>39</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>✨ Resultado final:</strong>
+            <div class="step-math step-result">
+              ✓ a₁₀ = 39
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 2 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">2</div>
+          <div class="example-title">🌟 Hallar la suma (Fórmula 2)</div>
+        </div>
+        <div class="example-problem">
+          Halla la suma de los 10 primeros términos si a₁ = 2 y a₁₀ = 20.
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>📋 Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 2, &nbsp;&nbsp; a₁₀ = 20, &nbsp;&nbsp; n = 10
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>🔢 Usamos la Fórmula 2:</strong>
+            <div class="step-math">
+              S<sub>n</sub> = n/2 · (a<sub>1</sub> + a<sub>n</sub>)
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>🧮 Sustituimos y calculamos:</strong>
+            <div class="step-math">
+              S₁₀ = 10/2 · (2 + 20)<br>
+              S₁₀ = 5 · 22 = <strong>110</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>✨ Resultado final:</strong>
+            <div class="step-math step-result">
+              ✓ S₁₀ = 110
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 3 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">3</div>
+          <div class="example-title">🌟 Problema de la vida real</div>
+        </div>
+        <div class="example-problem">
+          Un teatro tiene 10 filas. La primera fila tiene 10 asientos y cada fila tiene 2 asientos más. ¿Cuántos asientos hay en total?
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>📋 Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 10 (asientos fila 1), &nbsp;&nbsp; d = 2, &nbsp;&nbsp; n = 10
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>🔢 Primero hallamos a₁₀ con Fórmula 1:</strong>
+            <div class="step-math">
+              a₁₀ = 10 + (10 − 1) · 2 = 10 + 18 = <strong>28</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>🔢 Ahora hallamos la suma con Fórmula 2:</strong>
+            <div class="step-math">
+              S₁₀ = 10/2 · (10 + 28) = 5 · 38 = <strong>190</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>✨ Resultado final:</strong>
+            <div class="step-math step-result">
+              ✓ El teatro tiene 190 asientos en total
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="icon">🎉</div>
+        <div>
+          <strong style="font-size: 1.15rem;">¡Muy bien! Si entendiste estos 3 ejemplos, ya puedes resolver cualquier ejercicio sencillo.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TIPS -->
+    <div id="tips" class="tab-content">
+      <h2 class="section-title">⚠️ Tips y errores que debes evitar</h2>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Error #1: Calcular mal la diferencia d</strong>
+          <p style="margin-top: 8px;">La diferencia es: <strong>término de atrás − término de adelante</strong>. No al revés.</p>
+          <div class="step-math" style="background: #fee2e2; border-color: var(--danger);">
+            ❌ d = a₁ − a₂ &nbsp;&nbsp;(¡MAL!)
+          </div>
+          <div class="step-math step-result">
+            ✓ d = a₂ − a₁
+          </div>
+        </div>
+      </div>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Error #2: Confundir n con la posición</strong>
+          <p style="margin-top: 8px;">Si te piden el "quinto término", entonces <strong>n = 5</strong>. No uses n = 4.</p>
+        </div>
+      </div>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Error #3: Usar la fórmula incorrecta</strong>
+          <p style="margin-top: 8px;">Si te piden <strong>un término</strong>, usa Fórmula 1. Si te piden <strong>la suma</strong>, usa Fórmula 2.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">✅</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Tip #1: Haz un mini diagrama</strong>
+          <p style="margin-top: 8px;">Antes de empezar, escribe: a₁ = ?, d = ?, n = ?. Rellena los que te dan y verás qué fórmula usar.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">✅</div>
+        <div>
+          <strong style="font-size: 1.15rem;">Tip #2: Verifica tu respuesta</strong>
+          <p style="margin-top: 8px;">Si hallaste a₅ = 19, verifica: a₁=3, a₂=7, a₃=11, a₄=15, a₅=19. ¡Toma 10 segundos!</p>
+        </div>
+      </div>
+
+      <!-- ILUSTRACIÓN: CHECKLIST -->
+      <div class="illustration">
+        <h3 class="section-subtitle" style="margin-top: 0; text-align: center;">✅ Checklist antes de resolver</h3>
+        <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(30, 20)">
+            <rect x="0" y="0" width="310" height="55" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+            <circle cx="30" cy="27" r="16" fill="#10b981"/>
+            <text x="30" y="33" text-anchor="middle" font-size="20" fill="white">✓</text>
+            <text x="60" y="33" font-size="13" font-weight="bold" fill="#047857">¿Identifiqué a₁, d y n?</text>
+          </g>
+
+          <g transform="translate(360, 20)">
+            <rect x="0" y="0" width="310" height="55" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+            <circle cx="30" cy="27" r="16" fill="#10b981"/>
+            <text x="30" y="33" text-anchor="middle" font-size="20" fill="white">✓</text>
+            <text x="60" y="33" font-size="13" font-weight="bold" fill="#047857">¿Elegí la fórmula correcta?</text>
+          </g>
+
+          <g transform="translate(30, 90)">
+            <rect x="0" y="0" width="310" height="55" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+            <circle cx="30" cy="27" r="16" fill="#10b981"/>
+            <text x="30" y="33" text-anchor="middle" font-size="20" fill="white">✓</text>
+            <text x="60" y="33" font-size="13" font-weight="bold" fill="#047857">¿Sustituí bien los datos?</text>
+          </g>
+
+          <g transform="translate(360, 90)">
+            <rect x="0" y="0" width="310" height="55" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+            <circle cx="30" cy="27" r="16" fill="#10b981"/>
+            <text x="30" y="33" text-anchor="middle" font-size="20" fill="white">✓</text>
+            <text x="60" y="33" font-size="13" font-weight="bold" fill="#047857">¿Verifiqué mi respuesta?</text>
+          </g>
+
+          <g transform="translate(195, 160)">
+            <rect x="0" y="0" width="310" height="55" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+            <circle cx="30" cy="27" r="16" fill="#f59e0b"/>
+            <text x="30" y="33" text-anchor="middle" font-size="20" fill="white">⭐</text>
+            <text x="60" y="33" font-size="13" font-weight="bold" fill="#92400e">¿d = a₂ − a₁ (no al revés)?</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- TAB 6: DEBER -->
+    <div id="deber" class="tab-content">
+      <h2 class="section-title">📝 Deber para la Casa (10 Ejercicios)</h2>
+      
+      <div class="warning-box">
+        <div class="icon">📋</div>
+        <div>
+          <strong style="font-size: 1.1rem;">Instrucciones sencillas:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px; font-size: 1.05rem;">
+            <li>Copia los 10 ejercicios en tu cuaderno</li>
+            <li>Identifica los datos: a₁, d, n</li>
+            <li>Usa la fórmula correcta</li>
+            <li>Muestra todo el procedimiento</li>
+            <li><strong>¡Verifica tu respuesta!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="homework-section">
+        <h3 class="section-subtitle" style="margin-top: 0;">🌱 Ejercicios (del más fácil al más difícil)</h3>
+        <div class="homework-grid">
+          <div class="homework-item"><div class="homework-number">1</div>Halla d y a₁₀ en: 2, 5, 8, 11, ...</div>
+          <div class="homework-item"><div class="homework-number">2</div>Halla d y a₈ en: 10, 15, 20, 25, ...</div>
+          <div class="homework-item"><div class="homework-number">3</div>Halla d y a₁₂ en: 3, 7, 11, 15, ...</div>
+          <div class="homework-item"><div class="homework-number">4</div>Halla d y a₁₅ en: 5, 10, 15, 20, ...</div>
+          <div class="homework-item"><div class="homework-number">5</div>Halla d y a₂₀ en: 1, 4, 7, 10, ...</div>
+          <div class="homework-item"><div class="homework-number">6</div>Calcula S₁₀ en: 2, 4, 6, 8, ...</div>
+          <div class="homework-item"><div class="homework-number">7</div>Calcula S₈ en: 5, 10, 15, 20, ...</div>
+          <div class="homework-item"><div class="homework-number">8</div>Calcula S₁₂ en: 3, 6, 9, 12, ...</div>
+          <div class="homework-item"><div class="homework-number">9</div>Calcula S₁₅ en: 1, 3, 5, 7, ...</div>
+          <div class="homework-item"><div class="homework-number">10</div>Un teatro tiene 8 filas. La primera tiene 10 asientos y cada fila tiene 2 más. ¿Total de asientos?</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">💪</div>
+        <div>
+          <strong style="font-size: 1.1rem;">🎯 ¡Tú puedes!</strong>
+          <p style="margin-top: 8px;">Si tienes dudas, repasa los ejemplos. Cada ejercicio es parecido a uno de ellos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: EVALUACIÓN -->
+    <div id="evaluacion" class="tab-content">
+      <h2 class="section-title">✅ Evaluación (10 preguntas)</h2>
+
+      <div id="exam-intro">
+        <div class="welcome-card">
+          <h3>📝 ¡Es tu momento!</h3>
+          <p><strong>10 preguntas</strong> muy parecidas a los ejemplos.</p>
+          <p>📊 <strong>Calificación:</strong> 10 puntos (1 punto cada pregunta)</p>
+          <p>⏱ <strong>Tiempo:</strong> 30 minutos</p>
+          <p style="margin-top: 12px;"><strong>🎯 ¡Tranquilo/a! Lee cada pregunta con calma. Solo hay 2 opciones (A o B).</strong></p>
+        </div>
+
+        <div class="info-box">
+          <h4>📋 Tus datos</h4>
+          <form id="studentForm" onsubmit="registerStudent(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Apellidos *</label>
+                <input type="text" class="form-control" id="apellidos" required>
+              </div>
+              <div class="form-group">
+                <label>Nombres *</label>
+                <input type="text" class="form-control" id="nombres" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label>Curso *</label>
+                <select class="form-control" id="curso" required>
+                  <option value="2do Bachillerato" selected>2do Bachillerato</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Paralelo *</label>
+                <select class="form-control" id="paralelo" required>
+                  <option value="A" selected>Paralelo "A"</option>
+                  <option value="B">Paralelo "B"</option>
+                  <option value="C">Paralelo "C"</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Grado NEE *</label>
+                <select class="form-control" id="nee" required>
+                  <option value="II" selected>Grado II</option>
+                  <option value="I">Grado I</option>
+                  <option value="III">Grado III</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              💾 Guardar y Continuar →
+            </button>
+          </form>
+        </div>
+
+        <div id="student-info-display" style="display:none;">
+          <div class="success-box">
+            <div class="icon">✅</div>
+            <div>
+              <strong>Datos registrados:</strong><br>
+              <span id="info-student" style="font-size: 1.1rem;"></span>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-primary" onclick="startExam()">
+              🚀 Iniciar Evaluación (10 Preguntas • 10 Puntos • 30:00)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-section" style="display: none;">
+        <div class="exam-header">
+          <div>
+            <strong>📝 Evaluación en Curso</strong><br>
+            <small>Estudiante: <span id="exam-student-name"></span></small>
+          </div>
+          <div class="timer" id="timer">⏱ 30:00</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; color: var(--gray); font-weight: 600;">
+          📊 Progreso: <span id="progress-text">0/10</span> preguntas respondidas
+        </p>
+
+        <div id="questions-container"></div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-success" onclick="finishExam()">
+            ✔ Finalizar y Ver Calificación
+          </button>
+        </div>
+      </div>
+
+      <div id="acta-section" style="display: none;">
+        <div id="time-up-alert" style="display:none;" class="warning-box">
+          <div class="icon">⏰</div>
+          <div>
+            <strong style="font-size: 1.1rem;">El tiempo terminó.</strong> Se calificó con las respuestas registradas.
+          </div>
+        </div>
+
+        <div class="acta">
+          <div class="acta-header">
+            <h2 style="font-size: 1.7rem;">📜 Acta de Calificación</h2>
+            <p style="font-size: 1.05rem;"><strong>U.E. "Dr. Enrique Noboa Arizaga"</strong></p>
+            <p style="font-size: 0.95rem;">2do Año Bachillerato • Grado II • Progresiones Aritméticas</p>
+          </div>
+
+          <div class="acta-info">
+            <div class="acta-field"><label>Estudiante:</label><span id="acta-estudiante"></span></div>
+            <div class="acta-field"><label>Fecha:</label><span id="acta-fecha"></span></div>
+            <div class="acta-field"><label>Curso y Paralelo:</label><span id="acta-curso"></span></div>
+            <div class="acta-field"><label>Grado NEE:</label><span id="acta-nee"></span></div>
+            <div class="acta-field"><label>Hora Inicio:</label><span id="acta-inicio"></span></div>
+            <div class="acta-field"><label>Hora Fin:</label><span id="acta-fin"></span></div>
+          </div>
+
+          <div class="grade-display">
+            <span id="final-grade">0.00</span> / 10
+          </div>
+
+          <h3 class="section-subtitle">📊 Desglose de Respuestas</h3>
+          <div id="grade-breakdown"></div>
+
+          <div class="signatures">
+            <div><div class="signature-line">Firma del Estudiante</div></div>
+            <div><div class="signature-line">Msc. Edwin Lliguipuma<br><small>Docente de Matemática</small></div></div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 22px;" class="no-print">
+          <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir Acta</button>
+          <button class="btn btn-success" onclick="downloadReceipt()">💾 Descargar Comprobante</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let examStartTime;
+  let timeLeft = 30 * 60;
+  let timerInterval;
+  let studentData = {};
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function registerStudent(e) {
+    e.preventDefault();
+    
+    studentData = {
+      apellidos: document.getElementById('apellidos').value.trim(),
+      nombres: document.getElementById('nombres').value.trim(),
+      curso: document.getElementById('curso').value,
+      paralelo: document.getElementById('paralelo').value,
+      nee: document.getElementById('nee').value
+    };
+
+    document.getElementById('studentForm').style.display = 'none';
+    document.getElementById('student-info-display').style.display = 'block';
+    document.getElementById('info-student').innerHTML = 
+      `<strong>${studentData.apellidos} ${studentData.nombres}</strong><br>
+       ${studentData.curso} • Paralelo "${studentData.paralelo}" • Grado ${studentData.nee}`;
+  }
+
+  // 10 PREGUNTAS SENCILLAS - SOLO 2 OPCIONES (A o B)
+  const questions = [
+    { 
+      q: 'En la P.A.: 2, 5, 8, 11... ¿Cuánto vale d?', 
+      options: ['d = 3', 'd = 2'], 
+      correct: 0 
+    },
+    { 
+      q: 'En la P.A.: 10, 15, 20, 25... ¿Cuánto vale d?', 
+      options: ['d = 10', 'd = 5'], 
+      correct: 1 
+    },
+    { 
+      q: 'Si a₁ = 3 y d = 4, ¿cuánto vale a₅?', 
+      options: ['a₅ = 19', 'a₅ = 15'], 
+      correct: 0 
+    },
+    { 
+      q: 'Si a₁ = 2 y d = 3, ¿cuánto vale a₄?', 
+      options: ['a₄ = 11', 'a₄ = 8'], 
+      correct: 0 
+    },
+    { 
+      q: 'En la P.A.: 5, 10, 15, 20... ¿cuánto vale a₆?', 
+      options: ['a₆ = 30', 'a₆ = 25'], 
+      correct: 0 
+    },
+    { 
+      q: 'Si a₁ = 2, a₁₀ = 20 y n = 10, ¿cuánto vale S₁₀?', 
+      options: ['S₁₀ = 110', 'S₁₀ = 100'], 
+      correct: 0 
+    },
+    { 
+      q: 'Si a₁ = 5, a₈ = 40 y n = 8, ¿cuánto vale S₈?', 
+      options: ['S₈ = 180', 'S₈ = 160'], 
+      correct: 0 
+    },
+    { 
+      q: 'En la P.A.: 1, 3, 5, 7... ¿cuánto vale a₁₀?', 
+      options: ['a₁₀ = 19', 'a₁₀ = 17'], 
+      correct: 0 
+    },
+    { 
+      q: 'Si a₁ = 4 y d = 2, ¿cuánto vale a₇?', 
+      options: ['a₇ = 16', 'a₇ = 14'], 
+      correct: 0 
+    },
+    { 
+      q: 'Un teatro tiene 5 filas. La primera tiene 10 asientos y cada fila tiene 2 más. ¿Total de asientos?', 
+      options: ['70 asientos', '60 asientos'], 
+      correct: 0 
+    }
+  ];
+
+  function startExam() {
+    if (!studentData.apellidos) {
+      alert("⚠ Por favor completa tus datos primero.");
+      return;
+    }
+    
+    document.getElementById('exam-intro').style.display = 'none';
+    document.getElementById('exam-section').style.display = 'block';
+    document.getElementById('exam-student-name').textContent = 
+      `${studentData.apellidos} ${studentData.nombres}`;
+
+    renderQuestions();
+    startTimer();
+    examStartTime = new Date();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = '';
+    
+    questions.forEach((q, idx) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.innerHTML = `
+        <span class="question-number">Pregunta ${idx + 1} / 10 (1 punto)</span>
+        <div class="question-text">${q.q}</div>
+        <div class="options">
+          ${q.options.map((opt, i) => `
+            <label class="option">
+              <input type="radio" name="q${idx}" value="${i}" onchange="updateProgress()">
+              <span>${String.fromCharCode(65 + i)}) ${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function updateProgress() {
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    const percent = (answered / questions.length) * 100;
+    document.getElementById('progress-fill').style.width = percent + '%';
+    document.getElementById('progress-text').textContent = `${answered}/${questions.length}`;
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = `⏱ ${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      
+      if (timeLeft <= 300) timerEl.classList.add('warning');
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        finishExam(true);
+      }
+    }, 1000);
+  }
+
+  function finishExam(timeUp = false) {
+    clearInterval(timerInterval);
+    const endTime = new Date();
+    
+    let correct = 0;
+    let breakdown = '';
+    
+    questions.forEach((q, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const userAnswer = selected ? parseInt(selected.value) : -1;
+      const isCorrect = userAnswer === q.correct;
+      if (isCorrect) correct++;
+      
+      const userText = userAnswer >= 0 ? q.options[userAnswer] : 'Sin responder';
+      const correctText = q.options[q.correct];
+      
+      breakdown += `
+        <div style="padding: 14px; margin: 10px 0; background: ${isCorrect ? '#d1fae5' : '#fee2e2'}; border-radius: 10px; border-left: 5px solid ${isCorrect ? 'var(--secondary)' : 'var(--danger)'};">
+          <strong>Pregunta ${idx + 1}:</strong> ${q.q}<br>
+          <small>Tu respuesta: ${userText} 
+          ${isCorrect ? '✔ Correcta (+1 pt)' : '✘ Incorrecta (Correcta: ' + correctText + ')'}</small>
+        </div>
+      `;
+    });
+
+    const grade = correct.toFixed(2);
+    
+    document.getElementById('exam-section').style.display = 'none';
+    document.getElementById('acta-section').style.display = 'block';
+    
+    if (timeUp) {
+      document.getElementById('time-up-alert').style.display = 'flex';
+    }
+    
+    document.getElementById('acta-estudiante').textContent = 
+      `${studentData.apellidos} ${studentData.nombres}`;
+    document.getElementById('acta-fecha').textContent = 
+      endTime.toLocaleDateString('es-EC');
+    document.getElementById('acta-curso').textContent = 
+      `${studentData.curso} - Paralelo "${studentData.paralelo}"`;
+    document.getElementById('acta-nee').textContent = `Grado ${studentData.nee}`;
+    document.getElementById('acta-inicio').textContent = 
+      examStartTime.toLocaleTimeString('es-EC');
+    document.getElementById('acta-fin').textContent = 
+      endTime.toLocaleTimeString('es-EC');
+    document.getElementById('final-grade').textContent = grade;
+    document.getElementById('grade-breakdown').innerHTML = breakdown;
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function downloadReceipt() {
+    const text = `
+========================================
+  COMPROBANTE DE EVALUACIÓN
+  U.E. "Dr. Enrique Noboa Arizaga"
+  2do Bachillerato • Grado II
+  Progresiones Aritméticas
+========================================
+
+Estudiante: ${studentData.apellidos} ${studentData.nombres}
+Curso: ${studentData.curso} - Paralelo "${studentData.paralelo}"
+Grado NEE: ${studentData.nee}
+Fecha: ${new Date().toLocaleDateString('es-EC')}
+
+----------------------------------------
+CALIFICACIÓN: ${document.getElementById('final-grade').textContent} / 10
+Respuestas correctas: ${document.getElementById('final-grade').textContent} de 10
+----------------------------------------
+
+Firma del Docente:
+Msc. Edwin Lliguipuma
+Docente de Matemática
+
+Generado: ${new Date().toLocaleString('es-EC')}
+========================================
+    `;
+    
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Comprobante_${studentData.apellidos}_Progresiones.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
